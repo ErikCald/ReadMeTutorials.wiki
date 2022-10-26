@@ -88,21 +88,28 @@ Here are the instructions: <br />
 4. Bind these commands to some buttons. Remember the JoystickButton class: `new JoystickButton(driverStick, XBoxController.Button.kA.value).whenPressed(PUT COMMAND HERE)`. Play around with the alternate functions to `whenPressed` like `whileHeld` <br />
 <br />
 
-Don't look at these until you've tried it on your own.
+Don't look at these until you've tried it on your own. <br />
 This is what your LEDSubsystem should look like once you're done:<br />
 https://drive.google.com/file/d/1dZPddMZi5RnXIA2YVFQHGahje83MmcBP/view?usp=sharing <br />
 
 This is what your commands could look like when you're done: <br />
-https://drive.google.com/file/d/1kTOeEwOnGI7FypmbmWgnM3qLNAudFPgk/view?usp=sharing
-https://drive.google.com/file/d/1-3n9vjnhxYgtDDON6SF9k0SxVj7YhDsl/view?usp=sharing
+https://drive.google.com/file/d/1kTOeEwOnGI7FypmbmWgnM3qLNAudFPgk/view?usp=sharing <br />
+https://drive.google.com/file/d/1-3n9vjnhxYgtDDON6SF9k0SxVj7YhDsl/view?usp=sharing <br />
 
 This is what configureButtonBindings in RobotContainer could look like:<br />
-https://drive.google.com/file/d/1W6Ac7pQAk1ZOWzYyy80svUOdeYBmZP35/view?usp=sharing
+https://drive.google.com/file/d/1W6Ac7pQAk1ZOWzYyy80svUOdeYBmZP35/view?usp=sharing <br />
 
 
 
 
-
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
 
 
 # Need to create a new Commmand/Subsystem?
