@@ -1,5 +1,3 @@
-# REPOSITORY NAME
-
 The purpose of this repository is to introduce students to Ramsete to autonamously control a differential drive chassis.
 
 # Git Steps
