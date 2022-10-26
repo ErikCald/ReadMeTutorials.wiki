@@ -31,10 +31,10 @@ Start by creating a Command file (right-click on the commands folder and click c
 ![image](https://user-images.githubusercontent.com/43829793/197936344-888460bc-c4b6-4dc5-a6f5-68ac2d3d55c7.png)
 <br />
 <br />
-<img width="600" alt="image" src="https://user-images.githubusercontent.com/43829793/197936475-0f5ef8ec-0722-450b-a11d-c7899f15641f.png">
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/43829793/197936475-0f5ef8ec-0722-450b-a11d-c7899f15641f.png">
 <br />
 <br />
-<img width="600" alt="image" src="https://user-images.githubusercontent.com/43829793/197936539-a9056f8b-ca0f-4ff4-b8a8-a75b148c1c1d.png">
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/43829793/197936539-a9056f8b-ca0f-4ff4-b8a8-a75b148c1c1d.png">
 <br />
 <br />
 Write the ArcadeDriveCommand as follows (there are explanations below the image):<br />
@@ -51,7 +51,7 @@ Write the ArcadeDriveCommand as follows (there are explanations below the image)
 <br />
 <br />
 Now we need to declare how this command should be scheduled. We will set this command as the default command so that whenever nothing is scheduled for the RomiDrivetrain subsystem, this command will be scheduled.
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/43829793/197939353-e0e6654a-11b2-452f-9a70-252e32f9c5eb.png">
+<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/197939353-e0e6654a-11b2-452f-9a70-252e32f9c5eb.png">
 <br />
 <br />
 1. configureButtonBindings is where we define all the driver inputs <br />
