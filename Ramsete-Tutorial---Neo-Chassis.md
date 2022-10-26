@@ -1,0 +1,490 @@
+# REPOSITORY NAME
+
+The purpose of this repository is to introduce students to Ramsete to autonamously control a differential drive chassis.
+
+# Git Steps
+1. Create your own branch of this repository and put your name in the title of the branch
+2. Clone this repository to your local machine
+
+# Before you begin
+I highly recommend you take the time to read the code and try to understand it. In VSCode, you can hover over the functions and it will show you the comments left by the programmer who wrote the function.<br />
+<br />
+**Major tip: In VSCode, if you auto-complete a class, VSCode will automatically find and add the import statement required for the class. For example, write "DifferentialDriveOdome" - and then hit tab or enter and it will automatically put "import edu.wpi.first.math.kinematics.DifferentialDriveOdometry;" at the top of the file.**
+
+# Introduction to Ramsete
+Ramsete is a system to autonamously control the robot. 
+
+The way it works is by calculated what the robot should do (velocity of the motors) and where it should be (x,y coordinates on the field) at every point along the path. Then while RamseteCommand is scheduled, it compares where it should to where it is and adjusts what veloicty of the motors to compensate for any errors.
+
+It has a few key componements:
+ - RamseteCommand
+   - Given by WPILib
+   - Controls the flow of logic for Ramsete
+ - Odometry
+   - Calculates where the robot is on the field
+ - Kinematics
+   - Converts a forward velocity and angular velocity into left and right velocities of the motors
+ - Trajectorys
+   - Stores what the robot should do and where it should be for every point along the path
+ - Pose2d
+   - This is a data object that stores a x, y location and a rotation.
+ 
+# What you will be coding:
+ - DriveBase.java (Subsystem)
+ - Config.java
+ - RobotContainer.java
+ 
+# Instructions
+## Config.java
+Let's start with Config.java. Here we will add all the constants that are needed for ramsete to work.
+All the values given here are for the 2022 NEO chassis.
+In Config.java, we add many public static varaibles that can be accessed by all other files.
+
+Adds the CAN IDs of the drive motor controllers. Every device on the CAN bus has been assigned a number from 1 to 63 that can be used to access it.
+```
+    // Drivetrain CanIDs of the motors
+    public static int LEFT_LEADER_CANID = 35;
+    public static int RIGHT_LEADER_CANID = 33;
+    public static int LEFT_FOLLOWER_CANID = 37;
+    public static int RIGHT_FOLLOWER_CANID = 39;
+```
+<br />
+
+Let's keep all the CAN IDs in the same location so add the CAN ID for the pigeon. The pigeon is a gyroscope that measures the heading of the robot and is needed for odometry.
+```
+    // CanID of the pigeon IMU
+    public static int PIGEON_ID = 27;
+```
+<br />
+
+
+Add the inversions for the motors. Often we need to reverse the direction of the motor because it's spinning the wrong direction. 
+```
+    // Drivetrain inversions
+    public static boolean INVERT_LEFT_LEADER = false;
+    public static boolean INVERT_RIGHT_LEADER = true;
+    public static boolean INVERT_LEFT_FOLLOWER = false;
+    public static boolean INVERT_RIGHT_FOLLOWER = true;
+```
+<br />
+
+
+Add the track width, wheel diameter and kinematics.
+```
+    // TrackWidth-> Distance between the left and right side of the drivetrain. Crucial in DifferentialDriveKinematics, see below.
+    public static double trackWidth = 0.51762;
+
+    // Diameter of wheel & ticksPerRevolution used to convert meters into encoder ticks
+    public static double drivetrainWheelDiameter = 0.1524; // 6 inches = 0.1524 meters
+    
+    // Kinematics-> Converts a velocity & angular velocity to left velocity and right velocity. This value can affect how accurate
+    //                  the robot does turns in autonamous.
+    public static DifferentialDriveKinematics differentialDriveKinematics = new DifferentialDriveKinematics(trackWidth);
+```
+<br />
+
+
+Add the conversion ratios. The SparkMax uses the units of rotations and revolutions/minute. We calculate a ratio to change these units to meters and meters/second.
+```
+    // Conversion Ratios for the SparkMax units
+    public static double DRIVETRAIN_GEAR_RATIO = 10.71;
+    public static double ROTATIONS_TO_METERS = Math.PI * drivetrainWheelDiameter / DRIVETRAIN_GEAR_RATIO;
+    public static double RPM_TO_METERS_PER_SECOND = ROTATIONS_TO_METERS * 0.1;
+```
+<br />
+
+Add the current limter, voltage compensation and idle mode. Currnet limiter will prevent the motor controller from drawing more than the given currnet. Voltage compesnation on the SparkMax's prevent the motor controller from the drawing more than the given voltage.<br />
+Idle mode decides what should happen when the controller is told to do nothing. Brake mode will apply a brake and coast mode will just let the robot coast.<br />
+**It is very important that brake mode is set for Ramsete. If the robot is travelling very fast and someone emergency disables the robot, it can coast for more than 10 meters if brake mode is not set.**
+```
+    public static double DRIVESUBSYSTEM_VOLTAGECOMP = 9;
+    public static int DRIVESUBSYTEM_CURRENTLIMIT = 20; //80;  // We will increase the current limit to 80 after initial tests
+    public static IdleMode DRIVESUBSYTEM_IDLEMODE = IdleMode.kBrake;
+```
+<br />
+
+Add the System Identification data. SysID is a tool provided by WPILib to calculate the kS, kV and kA constants. These constants help to calculate the voltage needed to achieve a desired veloicty and acceleration.<br />
+The P gain we add or subtract the voltage to the motor to compensate for errors in the path.<br />
+We will explore how to get these values on another day.
+```
+    /** 
+     * System Identification data
+     */
+    // ksVolts -> adds +ksVolts or -ksVolts to overcome static friction in the direction of motion.
+    // kvVoltSecondsPerMeter -> Adds the values number of volts for every meter per second of velocity desired.
+    // kaVoltSecondsSquaredPerMeter -> Adds the values number of volts for every meter per second squared of acceleration desired.
+    public static double ksVolts = 0.17003;
+    public static double kvVoltSecondsPerMeter = 2.8455+0.3;
+    public static double kaVoltSecondsSquaredPerMeter = 0.29864;
+    public static SimpleMotorFeedforward drivetrainFeedforwards = new SimpleMotorFeedforward(
+        ksVolts, kvVoltSecondsPerMeter, kaVoltSecondsSquaredPerMeter);
+
+    // P Gain -> Motor voltage to apply for every m/s of error
+    public static double kRamsetePGain = 0; // 0.00082467
+```
+<br />
+
+Lastly, add the data for generating trajectories. This way to generate trajectories using an object called TrajectoryGenerator. Later we will change to using PathWeaver and these values won't be used anymore. However, TrajectoryGenerator is easier to start with.
+```
+    /** 
+     * Generating Trajectories Data
+     */
+    // MaxVelocity -> When it plans the trajectories, it will plan to go to the given max velocity.
+    // MaxAcceleration -> When it plans the trajectories, it will ramp up/ramp down by this amount.
+    //                  It will not plan to accelerate faster than this value.
+    public static double kMaxSpeedMetersPerSecond = 1.0;
+    public static double kMaxAccelerationMetersPerSecondSquared = 2.0;
+
+    // voltageConstraint -> It will use this voltage constraint to make sure that the desired voltage given to a specific motor is achievable.
+    //                          It will not allow any planned trajectory to tell a motor to go more than 10 volts.
+    //                          This number is not 12 volts because it needs room to compensate.
+    public static TrajectoryConstraint autoVoltageConstraint = new DifferentialDriveVoltageConstraint(new SimpleMotorFeedforward(Config.ksVolts,
+                            Config.kvVoltSecondsPerMeter, Config.kaVoltSecondsSquaredPerMeter), Config.differentialDriveKinematics, 9); 
+
+    // TrajectoryConfig -> This object holds max velocity, max acceleration, kinematics to make sure those are obeyed and constraints.
+    public static TrajectoryConfig trajectoryConfig = new TrajectoryConfig(kMaxSpeedMetersPerSecond, kMaxAccelerationMetersPerSecondSquared)
+        .setKinematics(differentialDriveKinematics).addConstraint(autoVoltageConstraint); 
+```
+<br />
+
+## DriveBase.java
+Next, let's write the subsystem. This will hide all the hardware involved with the drivetrain and provide public methods to access them. It also handles odometry.<br />
+<br />
+We start by making this class into a single-ton class. Merge has had a standard of making all subsystems a single-ton class. A single-ton class ensures that only one instance of the class can be constructed and using a static getInstance() method to get that instance.
+```
+    // Instance for the Singleton class
+    private static DriveBase currentInstance;
+```
+```
+    // Function to get the instance of the singleton class
+    public static DriveBase getInstance() {
+        if (currentInstance == null) {
+            currentInstance = new DriveBase();
+        }
+        return currentInstance;
+    }
+```
+<br />
+
+Then let's setup all the variables needed. Put these at the top of the class right below the getInstance function. These are technically instance variables.
+```
+    // SparkMax's
+    private CANSparkMax leftLeader, rightLeader, leftFollower, rightFollower;
+
+    // Gyro
+    private PigeonIMU pigeon;
+
+    // DifferentialDrive for teleop control
+    private DifferentialDrive differentialDrive; 
+    
+    // Odometry to track the robot's location on the field
+    private DifferentialDriveOdometry odometry;
+
+    // NetworkTable Values
+    private NetworkTableEntry xOdometry, yOdometry, rotOdometry;
+```
+<br />
+
+Next, write the constructor of our Subsystem. <br />
+Start by constructing our 4 SparkMax's:
+```
+private DriveBase() {
+        /*
+         * Construct SparkMaxs and pass settings 
+         */
+        leftLeader = new CANSparkMax(Config.LEFT_LEADER_CANID, MotorType.kBrushless);
+        rightLeader = new CANSparkMax(Config.RIGHT_LEADER_CANID, MotorType.kBrushless);
+        leftFollower = new CANSparkMax(Config.LEFT_FOLLOWER_CANID, MotorType.kBrushless);
+        rightFollower = new CANSparkMax(Config.RIGHT_FOLLOWER_CANID, MotorType.kBrushless);
+```
+<br />
+
+Still in the constructor, call restoreFactoryDefaults on all 4 SparkMax's. This will restore the motor controllers to a known group of settings to ensure we don't have any weird leftover settings on them.
+```
+        // Restore the SparkMax's to a know group of settings
+        leftLeader.restoreFactoryDefaults();
+        rightLeader.restoreFactoryDefaults();
+        leftFollower.restoreFactoryDefaults();
+        rightFollower.restoreFactoryDefaults();
+```
+<br />
+
+Still in the constructor, make the followers follow the leaders. This means the follower motor controllers will copy the output voltage of the leader motor controllers.
+```
+        // Make the followers copy the leaders
+        leftFollower.follow(leftLeader);
+        rightFollower.follow(rightLeader);
+```
+<br />
+
+Still in the constructor, set the inversions of the motor controllers. Often we need to reverse the direction of the motor because it's spinning the wrong direction. 
+```
+        // Invert the motor direction
+        leftLeader.setInverted(Config.LEFT_LEADER_INVERT);
+        rightLeader.setInverted(Config.RIGHT_LEADER_INVERT);
+        leftFollower.setInverted(Config.LEFT_FOLLOWER_INVERT);
+        rightFollower.setInverted(Config.RIGHT_FOLLOWER_INVERT);
+```
+<br />
+
+Still in the constructor, set the IdleMode of the motor controllers. Again, it's very important that these are set to brake mode when running Ramsete.
+```
+        // Set brake or coast mode. When the motor is doing nothing, brake mode applies a brake
+        leftLeader.setIdleMode(Config.DRIVESUBSYTEM_IDLEMODE);
+        rightLeader.setIdleMode(Config.DRIVESUBSYTEM_IDLEMODE);
+        leftFollower.setIdleMode(Config.DRIVESUBSYTEM_IDLEMODE);
+        rightFollower.setIdleMode(Config.DRIVESUBSYTEM_IDLEMODE);
+```
+<br />
+
+Still in the constructor, set the conversion factors. The SparkMax uses the units of rotations and revolutions/minute. We calculate a ratio to change these units to meters and meters/second.
+```
+        // Position conversion factor to change the units
+        leftLeader.getEncoder().setPositionConversionFactor(Config.ROTATIONS_TO_METERS);
+        rightLeader.getEncoder().setPositionConversionFactor(Config.ROTATIONS_TO_METERS);
+        leftFollower.getEncoder().setPositionConversionFactor(Config.ROTATIONS_TO_METERS);
+        rightFollower.getEncoder().setPositionConversionFactor(Config.ROTATIONS_TO_METERS);
+
+        // Velocity conversion factor to change the units
+        leftLeader.getEncoder().setVelocityConversionFactor(Config.RPM_TO_METERS_PER_SECOND);
+        rightLeader.getEncoder().setVelocityConversionFactor(Config.RPM_TO_METERS_PER_SECOND);
+        leftFollower.getEncoder().setVelocityConversionFactor(Config.RPM_TO_METERS_PER_SECOND);
+        rightFollower.getEncoder().setVelocityConversionFactor(Config.RPM_TO_METERS_PER_SECOND);
+
+```
+<br />
+
+Still in the constructor, set the voltage compenstation and current limit. 
+```
+        // Prevents the motors from drawing more voltage than the specified amount
+        leftLeader.enableVoltageCompensation(Config.DRIVESUBSYSTEM_VOLTAGECOMP);
+        rightLeader.enableVoltageCompensation(Config.DRIVESUBSYSTEM_VOLTAGECOMP);
+        leftFollower.enableVoltageCompensation(Config.DRIVESUBSYSTEM_VOLTAGECOMP);
+        rightFollower.enableVoltageCompensation(Config.DRIVESUBSYSTEM_VOLTAGECOMP);
+
+        // Prevent the motors from drawing more current than the specified amount
+        leftLeader.setSmartCurrentLimit(Config.DRIVESUBSYTEM_CURRENTLIMIT);
+        rightLeader.setSmartCurrentLimit(Config.DRIVESUBSYTEM_CURRENTLIMIT);
+        leftFollower.setSmartCurrentLimit(Config.DRIVESUBSYTEM_CURRENTLIMIT);
+        rightFollower.setSmartCurrentLimit(Config.DRIVESUBSYTEM_CURRENTLIMIT);
+```
+<br />
+
+Still in the constructor, set the P constant for the PID controller.
+```
+        // Set the P constant for the PID controller
+        leftLeader.getPIDController().setP(Config.kRamsetePGain, 1);
+        rightLeader.getPIDController().setP(Config.kRamsetePGain, 1);
+        leftFollower.getPIDController().setP(Config.kRamsetePGain, 1);
+        rightFollower.getPIDController().setP(Config.kRamsetePGain, 1);
+```
+<br />
+
+Still in the constructor, construct the other objects needed.<br />
+Odometry requires the inital heading of the robot which is why it calls getCurrentAngle.
+```
+        /*
+         * Construct other objects
+         */
+        pigeon = new PigeonIMU(Config.PIGEON_ID);
+
+        odometry = new DifferentialDriveOdometry(Rotation2d.fromDegrees(getCurrentAngle())); 
+
+        differentialDrive = new DifferentialDrive(leftLeader, rightLeader);
+```
+<br />
+
+Still in the constructor, setup networktable entries for the odometry data.<br />
+This will allow us to output data to networktable and read it from the driverstation to troubleshoot.
+```
+        var table = NetworkTableInstance.getDefault().getTable("DrivetrainOdometry");
+        xOdometry = table.getEntry("xOdometry");
+        yOdometry = table.getEntry("yOdometry");
+        rotOdometry = table.getEntry("rotOdometry"); 
+```
+<br />
+
+We are finally done with the constructor. Now we need to write all the public methods and the periodic() method.<br />
+<br />
+Let's write the periodic function. Every subsystem can Override the periodic method and put some code in it. This method is automatically called by the CommandScheduler every 20ms. We will use it to repeatly calculate the robot's location using odometry.
+```
+    @Override
+    public void periodic() {
+
+        /** 
+         * Give heading (from gyro) and encoder data in meters to odometry to calculate a new robot pose.
+         */
+        Pose2d newPose = odometry.update(Rotation2d.fromDegrees(getCurrentAngle()), getLeftPosition(), getRightPosition());
+
+        xOdometry.setDouble(newPose.getX());
+        yOdometry.setDouble(newPose.getY());
+        rotOdometry.setDouble(newPose.getRotation().getDegrees());
+    }
+```
+<br />
+
+Add the arcadeDrive function. This is not apart of Ramsete. It will allow us to make a ArcadeDriveCommand later to control the robot in teleop.
+```
+    /**
+     * Arcade drive method for a differential drive robot.
+     *
+     * @param forward The robot's speed along the X axis [-1.0..1.0]. Forward is positive.
+     * @param steering The robot's rotation rate around the Z axis [-1.0..1.0]. Clockwise is
+     *     positive.
+     */
+    public void arcadeDrive(double forward, double steering) {
+        differentialDrive.arcadeDrive(forward, steering);
+    }
+```
+<br />
+
+Add the stopMotors function. All subsystems with motors should have a stopMotors function. 
+```
+    /**
+     *  Stop the motors from moving until told to move again.
+     */
+    public void stopMotors() {
+        leftLeader.stopMotor();
+        rightLeader.stopMotor();
+        leftFollower.stopMotor();
+        rightFollower.stopMotor();
+    }
+```
+<br />
+
+Add the getLeftPosition and getRightPosition functions. This will return the measured position of the left or right side of the drivetrain from the motor controllers.
+```
+    /**
+     * Get the encoder data in meters
+     */
+    private double getLeftPosition() {
+        return leftLeader.getEncoder().getPosition();
+    }
+
+    /**
+     * Get the encoder data in meters
+     */
+    private double getRightPosition() {
+        return rightLeader.getEncoder().getPosition();
+```
+<br />
+
+Add the getCurrentAngle function. This is private on purpose and is different than the getHeading function we will create later. It will return the raw heading from the gyro. 
+```
+    /**
+     * Get the fused heading from the pigeon
+     * 
+     * @return Heading of the robot in degrees
+     */
+    private double getCurrentAngle() {
+        return pigeon.getFusedHeading();
+    }
+```
+<br />
+
+Add the getPose function. This will return the most recently calculated location of the robot from odometry.
+```
+    /**
+     * Returns the a Pose2d of the current robot location
+     * 
+     * Odometry calculates a new pose every robot cycle and stores
+     * the value so this method is only reading the stored value.
+     * This means it already does only 1 hardware read every cycle instead of 
+     * many things calling hardware redundantly.
+     * 
+     * @param Pose2d the current pose of the robot
+     */
+    public Pose2d getPose() { 
+        return odometry.getPoseMeters();
+    }
+```
+<br />
+
+Add the getHeading function. This is different than the getCurrentAngle function. This heading is what all other files should use to get the heading of the robot. The odometry class does an gyro offset inside of it so this takes advantage of that fact. We often set the odometry at the start of a match.
+```
+    /**
+     * This method will return the heading from odometry
+     * 
+     * Odometry keeps track of the gyro heading and in relation to
+     * the value it was reset to using an offset so it's important to ask
+     * the odometry for the rotation instead of directly from the gyro.
+     * 
+     * @param Rotation2d The heading. Rotation2d has a .getDegrees() & a .getRadians() method.
+     */
+    public Rotation2d getHeading() {
+        return getPose().getRotation();
+    }
+```
+<br />
+
+Add the resetPose function. This will reset odometry to the given Pose2d.
+```
+    /**
+     * Set the odometry to a given pose.
+     * 
+     * Necessary to do at the beginning of a match.
+     * 
+     * Very important to set the encoders to 0 when resetting odometry.
+     * 
+     * @param newPose New pose to set odometry to.
+     */
+    public void resetPose(Pose2d newPose) {
+        leftLeader.getEncoder().setPosition(0);
+        rightLeader.getEncoder().setPosition(0);
+        odometry.resetPosition(newPose, Rotation2d.fromDegrees(getCurrentAngle()));
+    }
+```
+<br />
+
+Add the getLeftVelocity and getRightVelocity functions. These will return the measured velocity of the drivetrain from the motor controllers.
+```
+    /**
+     * Get the velocity of the left side of the drivetrain
+     * @return meters/second
+     */
+    public double getLeftVelocity() {
+        return leftLeader.getEncoder().getVelocity();
+    }
+
+    /**
+     * Get the velocity of the right side of the drivetrain
+     * @return meters/second
+     */
+    public double getRightVelocity() {
+        return rightLeader.getEncoder().getVelocity();
+    }
+```
+<br />
+
+Lastly, add the setRamsete function. This is a very important function to control the motors during ramsete.
+```
+    /**
+     * Set the left and right volts of the drivetrain while running a small P loop to make sure 
+     * the correct velocity is achieved.
+     * 
+     * This method of using SimpleMotorFeedforward and frc-characterization is copied from
+     * RamseteCommand {@link RamseteCommand}. However, instead of running a PIDController in RamseteCommand, 
+     * the PID loop is run on the SparkMax using ControlType.kVelocity. Only a P gain is required
+     * since it only has to compensate for any error in SimpleMotorFeedforward.
+     * 
+     * See writeup on frc-characterization for more info on that equation and how to characterize.
+     * 
+     * @param leftVelocity Meters per second for the left side.
+     * @param rightVelocity Meters per second for the right side.
+     */
+    public void setRamsete(double leftVolts, double rightVolts, double leftVel, double rightVel) {
+        leftLeader.getPIDController().setReference(leftVel, ControlType.kVelocity, 1, leftVolts);
+        rightLeader.getPIDController().setReference(rightVel, ControlType.kVelocity, 1, rightVolts);
+
+        // Make sure motor safety knows the motors are being used
+        differentialDrive.feed();
+
+    }
+```
+Let's go through the setReference function carefuly:
+ - velocity
+ - the units of the first value
+ - use slot 1 for Ramsete
+ - A voltage to add to the output of the PID calculation.<br /> 
+PID will compensate for any errors in the voltage calculation using the values from SysID.
+<br />
