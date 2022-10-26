@@ -55,7 +55,7 @@ Now we need to declare how this command should be scheduled. We will set this co
 <br />
 <br />
 1. configureButtonBindings is where we define all the driver inputs <br />
-2. We create a Joystick on the first index as the driver <br />
+2. We create a Joystick on the first index as the driver joystick <br />
 3. We construct the ArcadeDriveCommand and pass the joystick and the subsystem <br />
 4. We set the ArcadeDriveCommand as the default command for this subsystem <br />
 <br />
@@ -70,7 +70,7 @@ Now try it out! Drive the robot around.
 Your turn! You will try to make a LEDSubsystem, commands and bind them to buttons on the Joystick to control the LED on the romi.<br />
 <br />
 Here are the instructions: <br />
-1. Create an LEDSubsystem <br />
+1. Create an LEDSubsystem ([Check here if you need a reminder](https://github.com/ErikCald/ReadMeTutorials/wiki/Romi-Command-Based-Tutorial-1/_edit#need-to-create-a-new-commmandsubsystem)) <br />
   a. Construct 2 DigitalOutput objects at the top: <br />
 `private DigitalOutput m_greenLed = new DigitalOutput(1)` <br />
 `private DigitalOutput m_redLed = new DigitalOutput(2)`<br />
@@ -85,6 +85,15 @@ https://drive.google.com/file/d/1dZPddMZi5RnXIA2YVFQHGahje83MmcBP/view?usp=shari
 
 
 
+# Need to create a new Commmand/Subsystem?
+Right click the folder you want the file in. <br />
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/197944582-879682ee-bc8c-423c-b7cb-b39a6a218807.png"> <br />
+ <br />
+Click either Command or Subsystem. You might need to scroll down to see the subsystem. <br />
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/197944783-af3e9941-7710-4b37-99bb-bddf3f9f382d.png"> <br />
+<br />
+Name the file<br />
+<img width="700" alt="image" src="https://user-images.githubusercontent.com/43829793/197945021-d134a9c7-04a5-476c-9da5-5596b5cc60e9.png"><br />
 
 
 
