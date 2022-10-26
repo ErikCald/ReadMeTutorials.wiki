@@ -15,8 +15,7 @@ Follow the numbers and create a new project using the Romi - CommandBased
 
 # RomiDrivetrain
 This project has already prepared the drivetrain subsystem for us. Take a look at RomiDrivetrain:
-
-<img width="960" alt="image" src="https://user-images.githubusercontent.com/43829793/197935405-a212282a-35b9-4d31-99e9-a8c40d48cef0.png">
+<img width="1300" alt="RomiDrivetrain" src="https://user-images.githubusercontent.com/43829793/198130614-861376ec-d2c7-4d6c-b596-aa548ea1f0e1.png">
 
 1. It extends SubsystemBase to make it a Subsystem.
 2. It constructs 2 Sparks to control the left and right motors of the drivetrain. These are on PWM channels 0 and 1 for Romi.
