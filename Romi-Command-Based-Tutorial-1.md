@@ -78,8 +78,28 @@ Here are the instructions: <br />
 
 ![image](https://user-images.githubusercontent.com/43829793/197943362-7315da8c-2ca0-4080-a555-000a8eed0b58.png)
 
-This is what it should look like once you're done:
-https://drive.google.com/file/d/1dZPddMZi5RnXIA2YVFQHGahje83MmcBP/view?usp=sharing
+2. Create some commands to control the LEDs such as:<br />
+  a. A command that turns the green LED on when the command is first scheduled and off when the command ends<br />
+  b. A command that takes a boolean in the constructor and sets the red LED when the command is first scheduled to the Boolean value.<br />
+
+3. Construct your new subsystem in RobotContainer right below the RomiDrivetrain<br />
+![image](https://user-images.githubusercontent.com/43829793/197948119-d7af22ac-d3b8-4474-a63b-e911a07ff7fb.png) <br />
+
+4. Bind these commands to some buttons. Remember the JoystickButton class: `new JoystickButton(driverStick, XBoxController.Button.kA.value).whenPressed(PUT COMMAND HERE)`. Play around with the alternate functions to `whenPressed` like `whileHeld` <br />
+<br />
+
+Don't look at these until you've tried it on your own.
+This is what your LEDSubsystem should look like once you're done:<br />
+https://drive.google.com/file/d/1dZPddMZi5RnXIA2YVFQHGahje83MmcBP/view?usp=sharing <br />
+
+This is what your commands could look like when you're done: <br />
+https://drive.google.com/file/d/1kTOeEwOnGI7FypmbmWgnM3qLNAudFPgk/view?usp=sharing
+https://drive.google.com/file/d/1-3n9vjnhxYgtDDON6SF9k0SxVj7YhDsl/view?usp=sharing
+
+This is what configureButtonBindings in RobotContainer could look like:<br />
+https://drive.google.com/file/d/1W6Ac7pQAk1ZOWzYyy80svUOdeYBmZP35/view?usp=sharing
+
+
 
 
 
