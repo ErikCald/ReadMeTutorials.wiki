@@ -78,7 +78,7 @@ Here are the instructions: <br />
 
 ![image](https://user-images.githubusercontent.com/43829793/197943362-7315da8c-2ca0-4080-a555-000a8eed0b58.png)
 
-2. Create some commands to control the LEDs such as:<br />
+2. Create some commands to control the LEDs using the 2 functions you wrote above. Make the following:<br />
   a. A command that turns the green LED on when the command is first scheduled and off when the command ends<br />
   b. A command that takes a boolean in the constructor and sets the red LED when the command is first scheduled to the Boolean value.<br />
 
