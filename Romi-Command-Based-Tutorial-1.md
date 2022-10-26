@@ -79,7 +79,7 @@ Here are the instructions: <br />
 
 2. Create some commands to control the LEDs using the 2 functions you wrote above. Make the following:<br />
   a. A command that turns the green LED on when the command is first scheduled and off when the command ends<br />
-  b. A command that takes a boolean in the constructor and sets the red LED when the command is first scheduled to the Boolean value.<br />
+  b. A command that takes a Boolean in the constructor to turn the LED on or off, then it sets the red LED to the Boolean when the command is first scheduled.<br />
 
 3. Construct your new subsystem in RobotContainer right below the RomiDrivetrain<br />
 ![image](https://user-images.githubusercontent.com/43829793/197948119-d7af22ac-d3b8-4474-a63b-e911a07ff7fb.png) <br />
