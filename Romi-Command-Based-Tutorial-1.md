@@ -1,6 +1,6 @@
 # Create a new project
 
-Follow the numbers and create a new project using the RomiCommandBased
+Follow the numbers and create a new project using the Romi - CommandBased
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/43829793/197934409-5dd93125-8f08-4f8d-8f83-0077181c6ea0.png">
 <br />
