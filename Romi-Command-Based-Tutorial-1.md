@@ -60,9 +60,8 @@ Now we need to declare how this command should be scheduled. We will set this co
 4. We set the ArcadeDriveCommand as the default command for this subsystem <br />
 <br />
 <br />
-
-
-
+<br />
+Now try it out! Drive the robot around.
 
 
 
