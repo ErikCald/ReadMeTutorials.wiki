@@ -62,6 +62,29 @@ Now we need to declare how this command should be scheduled. We will set this co
 <br />
 <br />
 Now try it out! Drive the robot around.
+<br />
+<br />
+
+# Practice: Control an LED
+
+Your turn! You will try to make a LEDSubsystem, commands and bind them to buttons on the Joystick to control the LED on the romi.<br />
+<br />
+Here are the instructions: <br />
+1. Create an LEDSubsystem <br />
+  a. Construct 2 DigitalOutput objects at the top: <br />
+`private DigitalOutput m_greenLed = new DigitalOutput(1)` <br />
+`private DigitalOutput m_redLed = new DigitalOutput(2)`<br />
+  b. Make 2 functions to control the LEDS as follows: <br />
+
+![image](https://user-images.githubusercontent.com/43829793/197943362-7315da8c-2ca0-4080-a555-000a8eed0b58.png)
+
+This is what it should look like once you're done:
+https://drive.google.com/file/d/1dZPddMZi5RnXIA2YVFQHGahje83MmcBP/view?usp=sharing
+
+
+
+
+
 
 
 
