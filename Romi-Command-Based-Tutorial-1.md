@@ -1,0 +1,56 @@
+# Create a new project
+
+Follow the numbers and create a new project using the RomiCommandBased
+
+<img width="1000" alt="image" src="https://user-images.githubusercontent.com/43829793/197934409-5dd93125-8f08-4f8d-8f83-0077181c6ea0.png">
+<br />
+<br />
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/43829793/197934539-bbdc7714-4cb2-41f3-a77c-2026688b3ffe.png">
+<br />
+<br />
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/43829793/197934768-11f02559-70ff-4932-9e67-b54be5fef62a.png">
+<br />
+<br />
+<img width="1400" alt="image" src="https://user-images.githubusercontent.com/43829793/197934837-f8df87bb-38e6-4ae2-825d-73cc4d3f3550.png">
+
+# RomiDrivetrain
+This project has already prepared the drivetrain subsystem for us. Take a look at RomiDrivetrain:
+
+<img width="960" alt="image" src="https://user-images.githubusercontent.com/43829793/197935405-a212282a-35b9-4d31-99e9-a8c40d48cef0.png">
+
+1. It extends SubsystemBase to make it a Subsystem.
+2. It constructs 2 Sparks to control the left and right motors of the drivetrain. These are on PWM channels 0 and 1 for Romi.
+3. It constructs a DifferentialDrive object.
+4. It inverts the right-side motor.
+5. It creates a public function that uses the arcadeDrive function of the DifferentialDrive class to drive the Romi.
+
+## ArcadeDriveCommand
+The subsystem is ready but to drive the robot we need an ArcadeDriveCommand to use the subsystem. <br />
+<br />
+Start by creating a Command file (right-click on the commands folder and click create a new class/command):<br />
+![image](https://user-images.githubusercontent.com/43829793/197936344-888460bc-c4b6-4dc5-a6f5-68ac2d3d55c7.png)
+<br />
+<br />
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/43829793/197936475-0f5ef8ec-0722-450b-a11d-c7899f15641f.png">
+<br />
+<br />
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/43829793/197936539-a9056f8b-ca0f-4ff4-b8a8-a75b148c1c1d.png">
+<br />
+<br />
+Write the ArcadeDriveCommand as follows (there are explanations below the image):<br />
+<img width="1500" alt="image" src="https://user-images.githubusercontent.com/43829793/197937724-63a8e9aa-910d-406b-8ae0-071373f3f929.png">
+<br />
+1. extends CommandBase making this a command
+2. Creates some instance variables to store the instance of the subsystem and the driver joystick
+3. Gets the instances of the joystick and subsystem from constructor and assigns them to the previously created variables
+4. Add the subsystem as the requirement for this command
+5. In the execute function, the Joystick class has a function called getRawAxis to get the position of the joystick. This function requires the axis, so we pass it XboxController.Axis.kLeftY.value (or kRightX).
+6. Lastly, the arcadeDrive function is passed the values of the Joystick to move the robot, which happens every 20ms.
+
+
+
+
+
+
+
+
