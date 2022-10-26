@@ -70,7 +70,7 @@ Now try it out! Drive the robot around.
 Your turn! You will try to make a LEDSubsystem, commands and bind them to buttons on the Joystick to control the LED on the romi.<br />
 <br />
 Here are the instructions: <br />
-1. Create an LEDSubsystem ([Check here if you need a reminder](https://github.com/ErikCald/ReadMeTutorials/wiki/Romi-Command-Based-Tutorial-1/_edit#need-to-create-a-new-commmandsubsystem)) <br />
+1. Create an LEDSubsystem ([Check here if you need a reminder](https://github.com/ErikCald/ReadMeTutorials/wiki/Romi-Command-Based-Tutorial-1#need-to-create-a-new-commmandsubsystem)) <br />
   a. Construct 2 DigitalOutput objects at the top: <br />
 `private DigitalOutput m_greenLed = new DigitalOutput(1)` <br />
 `private DigitalOutput m_redLed = new DigitalOutput(2)`<br />
