@@ -47,6 +47,21 @@ Write the ArcadeDriveCommand as follows (there are explanations below the image)
 5. In the execute function, the Joystick class has a function called getRawAxis to get the position of the joystick. This function requires the axis, so we pass it XboxController.Axis.kLeftY.value (or kRightX).
 6. Lastly, the arcadeDrive function is passed the values of the Joystick to move the robot, which happens every 20ms.
 
+<br />
+<br />
+<br />
+Now we need to declare how this command should be scheduled. We will set this command as the default command so that whenever nothing is scheduled for the RomiDrivetrain subsystem, this command will be scheduled.
+<img width="1000" alt="image" src="https://user-images.githubusercontent.com/43829793/197939353-e0e6654a-11b2-452f-9a70-252e32f9c5eb.png">
+<br />
+<br />
+1. configureButtonBindings is where we define all the driver inputs <br />
+2. We create a Joystick on the first index as the driver <br />
+3. We construct the ArcadeDriveCommand and pass the joystick and the subsystem <br />
+4. We set the ArcadeDriveCommand as the default command for this subsystem <br />
+<br />
+<br />
+
+
 
 
 
