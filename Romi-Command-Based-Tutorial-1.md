@@ -8,7 +8,7 @@ Follow the numbers and create a new project using the Romi - CommandBased
 <img width="800" alt="image" src="https://user-images.githubusercontent.com/43829793/197934539-bbdc7714-4cb2-41f3-a77c-2026688b3ffe.png">
 <br />
 <br />
-<img width="800" alt="image" src=https://user-images.githubusercontent.com/43829793/197940846-8eb2622f-6ded-4f9c-9949-3d3338e09e25.jpg">
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/43829793/197940972-9d38850c-744c-4c0d-881d-e33bd1b963c3.png">
 <br />
 <br />
 <img width="1400" alt="image" src="https://user-images.githubusercontent.com/43829793/197934837-f8df87bb-38e6-4ae2-825d-73cc4d3f3550.png">
