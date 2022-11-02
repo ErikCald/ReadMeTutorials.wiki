@@ -12,12 +12,21 @@ Search for subsystem or scroll down and select the "Subsystem (New) A robot subs
 Give the subsystem a name. (Do not put .java here, WPILib will automatically set the filetype to .java) <br /> 
 The naming standard for Java classes is to capitalize the first letter of each word (**AND the first letter of the class**). No spaces or underscores. <br /> 
 Note: Java standards means if the first letter is uppercase then it's likely a class but if the first letter is lowercase then it's likely a variable.
-
-
-
 <img width="700" alt="image" src="https://user-images.githubusercontent.com/43829793/199569882-0a02e34f-7b8a-4b4d-b303-78b9a9158528.png"> <br /> 
 <br /> 
 <br /> 
+
+After you've created the subsystem file, add code to make the subsystem a Single-ton class. Merge has a standard of making classes Single-ton classes so that the instance of a subsystem can be accessed through its getInstance function instead of constantly passing the instance through constructors.
+To make the class a singleclass, add the following:
+ <br /> 
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/43829793/199574715-428e92cd-3d21-4ce0-8fe1-27412e018fbf.png">
+ - Your subsystem will have a different name, replace ExampleSubsystem with the name of your subsystem.  <br /> 
+ - Make sure to change the constructor of the subsystem from public to private.  <br /> 
+
+  <br /> 
+ <br /> 
+
+
 
 # To create a new command
 Right-click on the command folder then go to the bottom and click "Create a new class/command" <br /> 
