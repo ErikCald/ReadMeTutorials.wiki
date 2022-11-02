@@ -155,18 +155,21 @@ Last step is to bind these commands to buttons and a default command. We're goin
 <img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199593511-63859773-9d57-4e96-a52e-96578e1e3f0a.png"> <br />
 
 ## The RollerIntake is now complete!
-Try out your code!
+Try out your code! <br />
+<br />
 
 # Challenges
-Once you've completed everything above, try to make the following:
+Once you've completed everything above, try to make the following: <br />
+<br />
 
-1. A IntakePneumaticSubsystem to control the piston for the intake.
-   a. The solenoid channels are 4 for forward and 3 for reverse.
-   b. I recommend going back through the example for the Kicker.
-2. A IndexerSubsystem to control the indexer motor. 
-   a. Control it just like the intake motor for now.
-   b. The CANID for this motor is 7.
-   c. I recommend going back through the example for the RollerIntake.
+1. A IntakePneumaticSubsystem to control the piston for the intake. <br />
+   a. The solenoid channels are 4 for forward and 3 for reverse. <br />
+   b. I recommend going back through the example for the Kicker. <br />
+<br />
+2. A IndexerSubsystem to control the indexer motor.  <br />
+   a. Control it just like the intake motor for now. <br />
+   b. The CANID for this motor is 7. <br />
+   c. I recommend going back through the example for the RollerIntake. <br />
 
 
 
