@@ -47,7 +47,13 @@ Note: Java standards means if the first letter is uppercase then it's likely a c
 
 <img width="700" alt="image" src="https://user-images.githubusercontent.com/43829793/199570681-c8db6a51-36c2-4ccc-b924-3e73b1f162f1.png"> <br /> 
 
-
+ <br /> 
+ <br /> 
+ <br /> 
+ <br /> 
+ <br /> 
+ <br /> 
+ <br /> 
 # What are CAN ids?
 The CAN bus is a communication protocol. Many devices can use the CAN bus to communicate back and forth to the roboRio. <br /> 
 We assign each device a CAN id so that we can identify the devices on the CAN bus. <br /> 
