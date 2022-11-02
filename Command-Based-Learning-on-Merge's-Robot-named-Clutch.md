@@ -46,7 +46,7 @@ It should look like this: <br />
 <img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/199579130-ddc4ed19-3984-4676-8520-4de5f638b505.png">  <br />
 <br />
 <br />
-You probablity notice there are errors. That's because we haven't added them to the Config file yet. Let's do that now. <br />
+You probably noticed there are errors. That's because we haven't added these values in the Config file yet. Let's do that now. <br />
 Add the following to the config file: <br /> 
 
 ```
