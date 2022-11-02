@@ -52,4 +52,20 @@ Note: Java standards means if the first letter is uppercase then it's likely a c
 The CAN bus is a communication protocol. Many devices can use the CAN bus to communicate back and forth to the roboRio. <br /> 
 We assign each device a CAN id so that we can identify the devices on the CAN bus. <br /> 
 When we construct different objects in code that use the CAN bus, we must tell them the CAN id of that device. <br /> 
- 
+
+# Add phoenix library to WPILib VSCode
+
+The instructions below are copied from [CTRE's documentation](https://docs.ctre-phoenix.com/en/stable/ch05a_CppJava.html?highlight=vs#frc-c-java-add-phoenix) <br /> 
+
+Click the WPILib icon and then click Mange Vender Libraries: <br /> 
+<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/199587160-62a9ffbe-1c83-4257-a478-602d49d46dfa.png"> <br /> 
+<br /> 
+Click, Install new libraries (online): <br /> 
+<img width="700" alt="image" src="https://user-images.githubusercontent.com/43829793/199587333-633b1114-3b44-4314-97dd-7568236f281e.png"> <br /> 
+<br /> 
+Copy-Paste this url: <br /> 
+```
+https://maven.ctr-electronics.com/release/com/ctre/phoenix/Phoenix-frc2022-latest.json
+``` <br /> 
+<br /> 
+Make sure to build the code.<br /> 
