@@ -103,10 +103,29 @@ This time, before coding our subsystem, let's add the constants that we need to 
     public static double INTAKE_DEFAULT_SPEED = 0.3;
 ```
 <br />
-What is 
+
+Please read the short sentences [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#what-are-can-ids) to learn about the CAN bus and CAN ids. <br />
+<br />
+
+Now back to RollerIntakeSubsystem.java. <br />
+
+Add the instance variable for our motor controller: <br />
+`  private WPI_TalonSRX intakeMotor;` <br />
+
+Then go to the constructor of the subsystem and construct the motor:   <br />
+`  intakeMotor = new WPI_TalonSRX(Config.INTAKE_CANID);` <br />
+
+Lastly, add a function to control the motor: <br />
+```
+  public void intakeBall() {
+    intakeMotor.set(Config.INTAKE_DEFAULT_SPEED);
+  }
+```
+<br />
+Your RollerIntakeSubsystem should look like this: <br />
 
 
-Add the instance variable for our motor controller:
+
 
 
 
