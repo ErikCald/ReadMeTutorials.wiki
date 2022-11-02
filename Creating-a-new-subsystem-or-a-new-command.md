@@ -53,6 +53,14 @@ The CAN bus is a communication protocol. Many devices can use the CAN bus to com
 We assign each device a CAN id so that we can identify the devices on the CAN bus. <br /> 
 When we construct different objects in code that use the CAN bus, we must tell them the CAN id of that device. <br /> 
 
+ <br /> 
+ <br /> 
+ <br /> 
+ <br /> 
+ <br /> 
+ <br /> 
+ <br /> 
+
 # Add phoenix library to WPILib VSCode
 
 The instructions below are copied from [CTRE's documentation](https://docs.ctre-phoenix.com/en/stable/ch05a_CppJava.html?highlight=vs#frc-c-java-add-phoenix) <br /> 
