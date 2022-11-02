@@ -117,16 +117,37 @@ Then go to the constructor of the subsystem, construct the motor and then run co
 `  intakeMotor = new WPI_TalonSRX(Config.INTAKE_CANID);` <br />
 `  intakeMotor.configFactoryDefault();` <br />
 
-Lastly, add a function to control the motor: <br />
+Next, add a function to control the motor: <br />
 ```
   public void spinIntake(double speed) {
     intakeMotor.set(speed);
+  }
+```
+
+Lastly, add a stopMotors function. (All subsystems that have motors should have this)  <br />
+```
+  public void stopMotors() {
+    intakeMotor.stopMotor();
   }
 ```
 <br />
 Your RollerIntakeSubsystem should look like this: <br />
 
 <img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/199589406-465292c0-63cc-4993-9c63-c16cd4c045d4.png">
+
+## Commands for RollerIntakeSubsystem
+Now we need some commands to control the roller intake. Let's add 2 commands. One will set the motor is a constant speed and the other will be variable and controlled by the drivers. <br />
+<br />
+Make 2 commands, called "ConstantIntake" and "VariableIntake". Remember the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-command) if you need them. <br />
+<br />
+The ConstantIntake Command should look like this: <br />
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199591253-9a39e635-b1df-4d66-b76d-2c2e15818502.png"> <br />
+Note: The spinIntake is put in the execute function. This is because WPILib has a motor safety system running in the background and if a motor is not given a speed to run at each robot cycle, then it will tell the motor to stop moving. That way, if the robot lags and the code loses control, the motor will stop moving before it can damage something.
+
+
+
+
+
 
 
 
