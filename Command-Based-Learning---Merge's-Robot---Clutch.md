@@ -113,18 +113,20 @@ Now back to RollerIntakeSubsystem.java. <br />
 Add the instance variable for our motor controller: <br />
 `  private WPI_TalonSRX intakeMotor;` <br />
 
-Then go to the constructor of the subsystem and construct the motor:   <br />
+Then go to the constructor of the subsystem, construct the motor and then run configFactoryDefault:   <br />
 `  intakeMotor = new WPI_TalonSRX(Config.INTAKE_CANID);` <br />
+`  intakeMotor.configFactoryDefault();` <br />
 
 Lastly, add a function to control the motor: <br />
 ```
-  public void intakeBall() {
-    intakeMotor.set(Config.INTAKE_DEFAULT_SPEED);
+  public void spinIntake(double speed) {
+    intakeMotor.set(speed);
   }
 ```
 <br />
 Your RollerIntakeSubsystem should look like this: <br />
 
+<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/199589406-465292c0-63cc-4993-9c63-c16cd4c045d4.png">
 
 
 
