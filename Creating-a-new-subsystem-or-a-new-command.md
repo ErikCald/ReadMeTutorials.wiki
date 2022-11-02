@@ -73,10 +73,10 @@ When we construct different objects in code that use the CAN bus, we must tell t
 The instructions below are copied from [CTRE's documentation](https://docs.ctre-phoenix.com/en/stable/ch05a_CppJava.html?highlight=vs#frc-c-java-add-phoenix) <br /> 
 
 Click the WPILib icon and then click Mange Vender Libraries: <br /> 
-<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/199587160-62a9ffbe-1c83-4257-a478-602d49d46dfa.png"> <br /> 
+<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/199587974-8a3ff088-3d3c-462e-85a4-9d4f70ed6451.png">
 <br /> 
 Click, Install new libraries (online): <br /> 
-<img width="700" alt="image" src="https://user-images.githubusercontent.com/43829793/199587333-633b1114-3b44-4314-97dd-7568236f281e.png"> <br /> 
+<img width="700" alt="image" src="https://user-images.githubusercontent.com/43829793/199588040-32106aa1-e7b0-4c47-af85-9174211454b5.png">
 <br /> 
 Copy-Paste this url: <br /> 
 ```
