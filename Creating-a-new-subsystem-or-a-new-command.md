@@ -29,7 +29,7 @@ Select the "Command (New) A command."
 <br /> 
 <br /> 
 
-Give the command a name. (Do not put .java here, WPILib will automatically set the filetype to .java)
+Give the command a name. (Do not put .java here, WPILib will automatically set the filetype to .java) <br /> 
 The naming standard for Java classes is to capitalize the first letter of each word (**AND the first letter of the class**). No spaces or underscores.
 
 <img width="700" alt="image" src="https://user-images.githubusercontent.com/43829793/199570681-c8db6a51-36c2-4ccc-b924-3e73b1f162f1.png">
