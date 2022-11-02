@@ -141,8 +141,23 @@ Now we need some commands to control the roller intake. Let's add 2 commands. On
 Make 2 commands, called "ConstantIntake" and "VariableIntake". Remember the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-command) if you need them. <br />
 <br />
 The ConstantIntake Command should look like this: <br />
-<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199591253-9a39e635-b1df-4d66-b76d-2c2e15818502.png"> <br />
-Note: The spinIntake is put in the execute function. This is because WPILib has a motor safety system running in the background and if a motor is not given a speed to run at each robot cycle, then it will tell the motor to stop moving. That way, if the robot lags and the code loses control, the motor will stop moving before it can damage something.
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199592418-13d499e1-28fb-4503-a666-a4328600071b.png">  <br />
+
+Note: The spinIntake is put in the execute function. This is because WPILib has a motor safety system running in the background and if a motor is not given a speed to run at each robot cycle, then it will tell the motor to stop moving. That way, if the robot lags and the code loses control, the motor will stop moving before it can damage something. <br />
+ <br />
+The VariableIntake command should look like this: <br />
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199592795-9940c612-fb27-48ca-9a5e-b943dea082fb.png">  <br />
+ <br />
+Note: Try adding a constant in Config.java for the INTAKE_DEADBAND and swapping all the 0.15 values for that constant.
+
+## Binding commands to buttons and a default command.
+Last step is to bind these commands to buttons and a default command. We're going to setup the VariableIntake to always be running unless the ConstantIntake command is running. To do this, add the following to configureButtonBindings in RobotContainer.java:  <br />
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199593511-63859773-9d57-4e96-a52e-96578e1e3f0a.png"> <br />
+
+
+
+
+
 
 
 
