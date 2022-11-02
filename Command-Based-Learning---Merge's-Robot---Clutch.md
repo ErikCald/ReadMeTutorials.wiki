@@ -42,8 +42,8 @@ Lastly, we need 2 functions to control the piston:
   }
 ```
 <br /> 
-It should look like this: <br /> 
-<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/199576969-50775aef-9f0a-4d46-aee7-d43f43463650.png"> <br />
+It should look like this: <br />
+<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/199579130-ddc4ed19-3984-4676-8520-4de5f638b505.png">  <br />
 <br />
 <br />
 You probablity notice there are errors. That's because we haven't added them to the Config file yet. Let's do that now. <br />
@@ -63,7 +63,25 @@ Next, we need to write some commands to control the KickerSubsystem.  <br />
  <br /> 
 
 Make 2 new commands with the names of KickerUp and KickerDown. <br /> 
-Follow the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-command) to create a new command: 
+Follow the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-command) to create a new command.<br /> 
+<br /> 
+Make your KickerUp command look like this: <br /> 
+<img width="391" alt="image" src="https://user-images.githubusercontent.com/43829793/199579367-8f2e5679-5f24-4b2e-8140-ecd38d8b22c4.png">
+
+<br /> 
+Be careful, isFinshed should return true to immediately end the command. <br /> 
+<br /> 
+Make a KickerDown command on your own. The only difference is it should call kickerDown instead of kickerUp. <br /> 
+
+## Bind commands to buttons
+The last step is to bind these commands to buttons. <br /> 
+<br /> 
+
+Head to RobotContainer.java. In the configureButtonBindings function, add the follow JoystickButtons to bind the commands to the Y and A buttons: <br /> 
+
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199580496-38ef2104-611f-4398-99ef-26731cc312a2.png"> <br /> 
+
+Note: Instead of importing each command individually, you can add `import frc.robot.commands.*;` to import all the commands. 
 
 
 
