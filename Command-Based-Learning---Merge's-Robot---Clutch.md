@@ -19,7 +19,7 @@ Clutch has a small pneumatic piston that changes the angle the ball comes out of
 
 ## KickerSubsystem.java
 Make a new subsystem with the name KickerSubsystem.java. <br /> 
-Follow the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-subsystem)to create a new subsystem. Make sure to make it a singleton class as well. <br />
+Follow the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-subsystem) to create a new subsystem. Make sure to make it a singleton class as well. <br />
 <br /> 
 
 Start by adding a DoubleSolenoid variable to control the piston. This is an object that handles the communication to the Solenoid to control the airflow in the piston. Right below the class definition, add the following local variable: <br /> 
@@ -69,7 +69,7 @@ Make your KickerUp command look like this: <br />
 <img width="391" alt="image" src="https://user-images.githubusercontent.com/43829793/199579367-8f2e5679-5f24-4b2e-8140-ecd38d8b22c4.png">
 
 <br /> 
-Be careful, isFinshed should return true to immediately end the command. <br /> 
+Be careful, isFinished should return true to immediately end the command. <br /> 
 <br /> 
 Make a KickerDown command on your own. The only difference is it should call kickerDown instead of kickerUp. <br /> 
 
@@ -77,9 +77,9 @@ Make a KickerDown command on your own. The only difference is it should call kic
 The last step is to bind these commands to buttons. <br /> 
 <br /> 
 
-Head to RobotContainer.java. In the configureButtonBindings function, add the follow JoystickButtons to bind the commands to the Y and A buttons: <br /> 
+Head to RobotContainer.java. In the configureButtonBindings function, add the follow JoystickButtons to bind the commands to the X and B buttons: <br /> 
 
-<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199580496-38ef2104-611f-4398-99ef-26731cc312a2.png"> <br /> 
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199582120-2fa29db1-aacf-442c-8349-335f26befbbb.png">  <br />
 
 Note: Instead of importing each command individually, you can add `import frc.robot.commands.*;` to import all the commands.  <br /> 
 
@@ -93,8 +93,10 @@ Clutch has a roller intake which is powered by a single motor. Let's code that m
 
 ## RollerIntakeSubsystem.java
 Make a new subsystem with the name RollerIntakeSubsystem.java. <br /> 
-Follow the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-subsystem)to create a new subsystem. Make sure to make it a singleton class as well. <br />
+Follow the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-subsystem) to create a new subsystem. Make sure to make it a singleton class as well. <br />
 <br /> 
+
+
 
 
 
