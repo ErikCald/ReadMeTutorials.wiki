@@ -66,6 +66,7 @@ Click, Install new libraries (online): <br />
 Copy-Paste this url: <br /> 
 ```
 https://maven.ctr-electronics.com/release/com/ctre/phoenix/Phoenix-frc2022-latest.json
-``` <br /> 
+```
+<br /> 
 <br /> 
 Make sure to build the code.<br /> 
