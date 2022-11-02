@@ -157,6 +157,17 @@ Last step is to bind these commands to buttons and a default command. We're goin
 ## The RollerIntake is now complete!
 Try out your code!
 
+# Challenges
+Once you've completed everything above, try to make the following:
+
+1. A IntakePneumaticSubsystem to control the piston for the intake.
+   a. The solenoid channels are 4 for forward and 3 for reverse.
+   b. I recommend going back through the example for the Kicker.
+2. A IndexerSubsystem to control the indexer motor. 
+   a. Control it just like the intake motor for now.
+   b. The CANID for this motor is 7.
+   c. I recommend going back through the example for the RollerIntake.
+
 
 
 
