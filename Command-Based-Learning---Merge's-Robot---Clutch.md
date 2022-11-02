@@ -88,7 +88,8 @@ Try it on the robot and move the kicker back and forth! <br />
  <br /> 
 
 # Intake mechanism
-Clutch has a roller intake which is powered by a single motor. Let's code that motor.  <br /> 
+Clutch has a roller intake which is powered by a single motor. This motor is controlled by a TalonSRX motor controller.  <br /> 
+To use this motor controller, need to setup our vender dependencies to have the phoenix libraries. Follow the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#add-phoenix-library-to-wpilib-vscode) to setup the venderdeps.
  <br /> 
 
 ## RollerIntakeSubsystem.java
