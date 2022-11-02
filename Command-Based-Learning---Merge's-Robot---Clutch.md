@@ -154,7 +154,8 @@ Note: Try adding a constant in Config.java for the INTAKE_DEADBAND and swapping 
 Last step is to bind these commands to buttons and a default command. We're going to setup the VariableIntake to always be running unless the ConstantIntake command is running. To do this, add the following to configureButtonBindings in RobotContainer.java:  <br />
 <img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199593511-63859773-9d57-4e96-a52e-96578e1e3f0a.png"> <br />
 
-
+## The RollerIntake is now complete!
+Try out your code!
 
 
 
