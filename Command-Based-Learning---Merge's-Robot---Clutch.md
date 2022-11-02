@@ -162,10 +162,10 @@ Try out your code! <br />
 Once you've completed everything above, try to make the following: <br />
 <br />
 
-1. A IntakePneumaticSubsystem to control the piston for the intake. <br />
+1. An IntakePneumaticSubsystem to control the piston for the intake. <br />
    a. The solenoid channels are 4 for forward and 3 for reverse. <br />
    b. I recommend going back through the example for the Kicker. <br />
-2. A IndexerSubsystem to control the indexer motor.  <br />
+2. An IndexerSubsystem to control the indexer motor.  <br />
    a. Control it just like the intake motor for now. <br />
    b. The CANID for this motor is 7. <br />
    c. I recommend going back through the example for the RollerIntake. <br />
