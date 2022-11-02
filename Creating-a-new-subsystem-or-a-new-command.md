@@ -45,4 +45,11 @@ Give the command a name. (Do not put .java here, WPILib will automatically set t
 The naming standard for Java classes is to capitalize the first letter of each word (**AND the first letter of the class**). No spaces or underscores.<br /> 
 Note: Java standards means if the first letter is uppercase then it's likely a class but if the first letter is lowercase then it's likely a variable. <br /> 
 
-<img width="700" alt="image" src="https://user-images.githubusercontent.com/43829793/199570681-c8db6a51-36c2-4ccc-b924-3e73b1f162f1.png">
+<img width="700" alt="image" src="https://user-images.githubusercontent.com/43829793/199570681-c8db6a51-36c2-4ccc-b924-3e73b1f162f1.png"> <br /> 
+
+
+# What are CAN ids?
+The CAN bus is a communication protocol. Many devices can use the CAN bus to communicate back and forth to the roboRio. <br /> 
+We assign each device a CAN id so that we can identify the devices on the CAN bus. <br /> 
+When we construct different objects in code that use the CAN bus, we must tell them the CAN id of that device. <br /> 
+ 
