@@ -44,6 +44,32 @@ Lastly, we need 2 functions to control the piston:
 <br /> 
 It should look like this: <br /> 
 <img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/199576969-50775aef-9f0a-4d46-aee7-d43f43463650.png"> <br />
+<br />
+<br />
+You probablity notice there are errors. That's because we haven't added them to the Config file yet. Let's do that now. <br />
+Add the following to the config file: <br /> 
+
+```
+  public static int CTRE_PCM_CAN_ID = 1;
+
+  public static int KICKER_CHANNEL_FORWARD = 6;
+  public static int KICKER_CHANNEL_REVERSE = 1;
+```
+ <br /> 
+ <br /> 
+
+## Commands to control the KickerSubsystem
+Next, we need to write some commands to control the KickerSubsystem.  <br /> 
+ <br /> 
+
+Make 2 new commands with the names of KickerUp and KickerDown. <br /> 
+Follow the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-command) to create a new command: 
+
+
+
+
+
+
 
 
 
