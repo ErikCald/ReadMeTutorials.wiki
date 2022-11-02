@@ -95,6 +95,20 @@ Clutch has a roller intake which is powered by a single motor. Let's code that m
 Make a new subsystem with the name RollerIntakeSubsystem.java. <br /> 
 Follow the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-subsystem) to create a new subsystem. Make sure to make it a singleton class as well. <br />
 <br /> 
+<br /> 
+
+This time, before coding our subsystem, let's add the constants that we need to the Config.java file. Add the following to Config.java: <br />
+```
+    public static int INTAKE_CANID = 8;
+    public static double INTAKE_DEFAULT_SPEED = 0.3;
+```
+<br />
+What is 
+
+
+Add the instance variable for our motor controller:
+
+
 
 
 
