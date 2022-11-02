@@ -81,9 +81,20 @@ Head to RobotContainer.java. In the configureButtonBindings function, add the fo
 
 <img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/199580496-38ef2104-611f-4398-99ef-26731cc312a2.png"> <br /> 
 
-Note: Instead of importing each command individually, you can add `import frc.robot.commands.*;` to import all the commands. 
+Note: Instead of importing each command individually, you can add `import frc.robot.commands.*;` to import all the commands.  <br /> 
 
+## Kicker mechanism done!
+Try it on the robot and move the kicker back and forth! <br /> 
+ <br /> 
 
+# Intake mechanism
+Clutch has a roller intake which is powered by a single motor. Let's code that motor.  <br /> 
+ <br /> 
+
+## RollerIntakeSubsystem.java
+Make a new subsystem with the name RollerIntakeSubsystem.java. <br /> 
+Follow the instructions [here](https://github.com/ErikCald/ReadMeTutorials/wiki/Creating-a-new-subsystem-or-a-new-command#to-create-a-new-subsystem)to create a new subsystem. Make sure to make it a singleton class as well. <br />
+<br /> 
 
 
 
