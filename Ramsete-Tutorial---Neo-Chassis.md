@@ -524,7 +524,8 @@ Lastly, the code is putting the RamseteCommandMerge into a SequentialCommandGrou
             resetOdometry(ramsete1),
             ramsete1
         );
-``` <br />
+``` 
+<br />
 <br />
 Going through routine2, notice how this trajectory starts at X:0, Y:0 and rotation:0, and ends at X:3, Y:-0.5 and rotation:-30.<br />
 
