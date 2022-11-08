@@ -112,13 +112,13 @@ We will explore how to get these values on another day.
     // kvVoltSecondsPerMeter -> Adds the values number of volts for every meter per second of velocity desired.
     // kaVoltSecondsSquaredPerMeter -> Adds the values number of volts for every meter per second squared of acceleration desired.
     public static double ksVolts = 0.17003;
-    public static double kvVoltSecondsPerMeter = 2.8455+0.3;
+    public static double kvVoltSecondsPerMeter = 3.1455;
     public static double kaVoltSecondsSquaredPerMeter = 0.29864;
     public static SimpleMotorFeedforward drivetrainFeedforwards = new SimpleMotorFeedforward(
         ksVolts, kvVoltSecondsPerMeter, kaVoltSecondsSquaredPerMeter);
 
     // P Gain -> Motor voltage to apply for every m/s of error
-    public static double kRamsetePGain = 0; // 0.00082467
+    public static double kRamsetePGain = 0.00082467;
 ```
 <br />
 
@@ -143,6 +143,10 @@ Lastly, add the data for generating trajectories. This way to generate trajector
     public static TrajectoryConfig trajectoryConfig = new TrajectoryConfig(kMaxSpeedMetersPerSecond, kMaxAccelerationMetersPerSecondSquared)
         .setKinematics(differentialDriveKinematics).addConstraint(autoVoltageConstraint); 
 ```
+<br />
+Config.java should now look like this: <br />
+<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/200627915-b2e7b624-96df-4afa-a9f6-2d20196db7dc.png"> <br />
+<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/200628211-49a6218d-f70c-4586-a76c-63f6385283cb.png"> <br />
 <br />
 
 ## DriveBase.java
@@ -181,6 +185,10 @@ Then let's setup all the variables needed. Put these at the top of the class rig
     // NetworkTable Values
     private NetworkTableEntry xOdometry, yOdometry, rotOdometry;
 ```
+<br />
+Your instance variables should look like this: <br />
+<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/200627260-1714d168-035c-4307-b33c-d2e8cefb4878.png">
+
 <br />
 
 Next, write the constructor of our Subsystem. <br />
@@ -302,7 +310,11 @@ This will allow us to output data to networktable and read it from the driversta
 ```
 <br />
 
-We are finally done with the constructor. Now we need to write all the public methods and the periodic() method.<br />
+We are finally done with the constructor. It should look like this:<br />
+<img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/200627017-abaa05e9-6309-4955-908b-48621204c69e.png"> <br />
+<br />
+<br />
+Now we need to write all the public methods and the periodic() method.<br />
 <br />
 Let's write the periodic function. Every subsystem can Override the periodic method and put some code in it. This method is automatically called by the CommandScheduler every 20ms. We will use it to repeatly calculate the robot's location using odometry.
 ```
