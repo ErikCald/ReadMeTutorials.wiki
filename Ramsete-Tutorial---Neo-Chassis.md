@@ -527,6 +527,7 @@ Lastly, the code is putting the RamseteCommandMerge into a SequentialCommandGrou
 ``` <br />
 <br />
 Going through routine2, notice how this trajectory starts at X:0, Y:0 and rotation:0, and ends at X:3, Y:-0.5 and rotation:-30.<br />
+
 ```
 // Example trajectory - Drive forward and left
         Trajectory trajectory2 = TrajectoryGenerator.generateTrajectory(List.of(
@@ -539,7 +540,8 @@ Going through routine2, notice how this trajectory starts at X:0, Y:0 and rotati
             resetOdometry(ramsete2),
             ramsete2
         );
-```<br />
+```
+<br />
 Look through the final routine, routine3 and try to predict what it will do.
 <br />
 <br />
