@@ -543,5 +543,3 @@ Going through routine2, notice how this trajectory starts at X:0, Y:0 and rotati
         );
 ```
 
-Look through the final routine, routine3 and try to predict what it will do. The final thing, we grab an integer from Networktables to select the routine and have a series of if else statements to select which routine to run.
-
