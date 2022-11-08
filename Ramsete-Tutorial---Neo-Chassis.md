@@ -28,7 +28,7 @@ It has a few key componements:
    - This is a data object that stores a x, y location and a rotation.
  
 # What you will be coding:
- - DriveBase.java (Subsystem)
+ - DriveSubsystem.java
  - Config.java
  - RobotContainer.java
  
@@ -122,7 +122,7 @@ We will explore how to get these values on another day.
 ```
 <br />
 
-Lastly, add the data for generating trajectories. This way to generate trajectories using an object called TrajectoryGenerator. Later we will change to using PathWeaver and these values won't be used anymore. However, TrajectoryGenerator is easier to start with.
+Lastly, add the data for generating trajectories. For now, we will use an object called TrajectoryGenerator since it's easier to start with. Later we will change to using PathWeaver and these values won't be used anymore.
 ```
     /** 
      * Generating Trajectories Data
@@ -149,19 +149,19 @@ Config.java should now look like this: <br />
 <img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/200628211-49a6218d-f70c-4586-a76c-63f6385283cb.png"> <br />
 <br />
 
-## DriveBase.java
+## DriveSubsystem.java
 Next, let's write the subsystem. This will hide all the hardware involved with the drivetrain and provide public methods to access them. It also handles odometry.<br />
 <br />
 We start by making this class into a single-ton class. Merge has had a standard of making all subsystems a single-ton class. A single-ton class ensures that only one instance of the class can be constructed and using a static getInstance() method to get that instance.
 ```
     // Instance for the Singleton class
-    private static DriveBase currentInstance;
+    private static DriveSubsystem currentInstance;
 ```
 ```
     // Function to get the instance of the singleton class
-    public static DriveBase getInstance() {
+    public static DriveSubsystem getInstance() {
         if (currentInstance == null) {
-            currentInstance = new DriveBase();
+            currentInstance = new DriveSubsystem();
         }
         return currentInstance;
     }
@@ -194,7 +194,7 @@ Your instance variables should look like this: <br />
 Next, write the constructor of our Subsystem. <br />
 Start by constructing our 4 SparkMax's:
 ```
-private DriveBase() {
+private DriveSubsystem() {
         /*
          * Construct SparkMaxs and pass settings 
          */
@@ -498,3 +498,50 @@ Let's go through the setReference function carefuly:
  - A voltage to add to the output of the PID calculation.<br /> 
 PID will compensate for any errors in the voltage calculation using the values from SysID.
 <br />
+
+<br />
+## Creating trajectories
+With Config.java and DriveSubsystem.java prepared, now we need to construct a RamseteCommandMerge and then schedule it! <br />
+<br />
+Go to RobotContainer.java, to the getAutonomousCommand() function. This function was put there by WPILib. When we return a command to this function, WPILib will schedule that command when we first enter autonomous mode from the driverstation.<br />
+<br />
+TrajectoryGenerator is temporary so the code is given to you. See the code below, it will create a trajectory that starts at a X:0, Y:0 and rotation:0 and ends at X:3, Y:0 and rotation:0. The units are meters for X and Y and degrees for rotation.
+getConfig is a function to package what we wrote in Config.java for TrajectoryGenerator.<br />
+<br />
+Then it's putting the trajectory into a RamseteCommandMerge.<br />
+<br />
+Lastly, the code is putting the RamseteCommandMerge into a SequentialCommandGroup with a command that will reset odometry to the start of the ramsete path. Resetting odometry like this is common practice, typically done once at the start of the match.<br />
+<br />
+```
+// Example trajectory - Drive forward
+        Trajectory trajectory1 = TrajectoryGenerator.generateTrajectory(List.of(
+            new Pose2d(),
+            new Pose2d(3, 0, Rotation2d.fromDegrees(0))),
+            getConfig(0, 0, false));
+        RamseteCommandMerge ramsete1 = new RamseteCommandMerge(trajectory1, "ExampleTrajectory-DriveForward");
+
+        Command routine1 = new SequentialCommandGroup(
+            resetOdometry(ramsete1),
+            ramsete1
+        );
+``` <br />
+<br />
+Going through routine2, notice how this trajectory starts at X:0, Y:0 and rotation:0, and ends at X:3, Y:-0.5 and rotation:-30.<br />
+```
+// Example trajectory - Drive forward and left
+        Trajectory trajectory2 = TrajectoryGenerator.generateTrajectory(List.of(
+            new Pose2d(),
+            new Pose2d(3, -0.5, Rotation2d.fromDegrees(-30))),
+            getConfig(0, 0, false));
+        RamseteCommandMerge ramsete2 = new RamseteCommandMerge(trajectory2, "ExampleTrajectory-ForwardAndLeft");
+
+        Command routine2 = new SequentialCommandGroup(
+            resetOdometry(ramsete2),
+            ramsete2
+        );
+```<br />
+Look through the final routine, routine3 and try to predict what it will do.
+<br />
+<br />
+The final thing, we grab an integer from Networktables to select the routine and have a series of if else statements to select which routine to run.
+
