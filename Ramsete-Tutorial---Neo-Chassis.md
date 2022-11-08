@@ -233,7 +233,7 @@ Still in the constructor, set the inversions of the motor controllers. Often we 
 ```
 <br />
 
-Still in the constructor, set the IdleMode of the motor controllers. Again, it's very important that these are set to brake mode when running Ramsete.
+Still in the constructor, set the IdleMode of the motor controllers. Again, it's very important that these are set to brake mode when running Ramsete. <br />
 ```
         // Set brake or coast mode. When the motor is doing nothing, brake mode applies a brake
         leftLeader.setIdleMode(Config.DRIVESUBSYTEM_IDLEMODE);
@@ -243,7 +243,7 @@ Still in the constructor, set the IdleMode of the motor controllers. Again, it's
 ```
 <br />
 
-Still in the constructor, set the conversion factors. The SparkMax uses the units of rotations and revolutions/minute. We calculate a ratio to change these units to meters and meters/second.
+Still in the constructor, set the conversion factors. The SparkMax uses the units of rotations and revolutions/minute. We calculate a ratio to change these units to meters and meters/second. <br />
 ```
         // Position conversion factor to change the units
         leftLeader.getEncoder().setPositionConversionFactor(Config.ROTATIONS_TO_METERS);
@@ -260,7 +260,7 @@ Still in the constructor, set the conversion factors. The SparkMax uses the unit
 ```
 <br />
 
-Still in the constructor, set the voltage compenstation and current limit. 
+Still in the constructor, set the voltage compenstation and current limit.  <br />
 ```
         // Prevents the motors from drawing more voltage than the specified amount
         leftLeader.enableVoltageCompensation(Config.DRIVESUBSYSTEM_VOLTAGECOMP);
@@ -276,7 +276,7 @@ Still in the constructor, set the voltage compenstation and current limit.
 ```
 <br />
 
-Still in the constructor, set the P constant for the PID controller.
+Still in the constructor, set the P constant for the PID controller. <br />
 ```
         // Set the P constant for the PID controller
         leftLeader.getPIDController().setP(Config.kRamsetePGain, 1);
@@ -287,7 +287,7 @@ Still in the constructor, set the P constant for the PID controller.
 <br />
 
 Still in the constructor, construct the other objects needed.<br />
-Odometry requires the inital heading of the robot which is why it calls getCurrentAngle.
+Odometry requires the inital heading of the robot which is why it calls getCurrentAngle. <br />
 ```
         /*
          * Construct other objects
@@ -512,8 +512,9 @@ Then it's putting the trajectory into a RamseteCommandMerge.<br />
 <br />
 Lastly, the code is putting the RamseteCommandMerge into a SequentialCommandGroup with a command that will reset odometry to the start of the ramsete path. Resetting odometry like this is common practice, typically done once at the start of the match.<br />
 <br />
+
 ```
-// Example trajectory - Drive forward
+        // Example trajectory - Drive forward
         Trajectory trajectory1 = TrajectoryGenerator.generateTrajectory(List.of(
             new Pose2d(),
             new Pose2d(3, 0, Rotation2d.fromDegrees(0))),
@@ -524,7 +525,7 @@ Lastly, the code is putting the RamseteCommandMerge into a SequentialCommandGrou
             resetOdometry(ramsete1),
             ramsete1
         );
-``` 
+```
 <br />
 <br />
 Going through routine2, notice how this trajectory starts at X:0, Y:0 and rotation:0, and ends at X:3, Y:-0.5 and rotation:-30.<br />
@@ -542,5 +543,12 @@ Going through routine2, notice how this trajectory starts at X:0, Y:0 and rotati
             ramsete2
         );
 ```
-Look through the final routine, routine3 and try to predict what it will do. The final thing, we grab an integer from Networktables to select the routine and have a series of if else statements to select which routine to run.
+Look through the final routine, routine3 and try to predict what it will do. <br />
+The final thing, look at the very bottom of getAutonamousCommand. We grab an integer from Networktables to select the routine and have a series of if else statements to select which routine to run. <br />
+
+# Try your code!
+Run your code on the Neo chassis. There are precautions that should be taken. S
+ - Someone needs to have their finger over the enter button on the Driverstation at all times when running Auto. The enter button will disable the robot.
+ - Think about what you expect the robot do to, make sure you have enough space and if the robot starts doing something different, disable immediately. Ramsete will accelerate to a speed, maintain it, then deceleration and land on a target location. If the robot doesn't accelerate properly, disable immediatly.
+ - Following the instructions from the beginning, the motor controllers are current limiting the motor to 20 amps. This is an extremely low value for safety when first testing your code. After running a few successful ramsete routines, this should be moved up to the usually 80 amps.
 
