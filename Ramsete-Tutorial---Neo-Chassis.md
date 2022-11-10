@@ -318,9 +318,9 @@ We are finally done with the constructor. It should look like this:<br />
 <br />
 Now we need to write all the public methods and the periodic() method.<br />
 <br />
-Let's write the periodic function. Every subsystem can Override the periodic method and put some code in it. This method is automatically called by the CommandScheduler every 20ms. We will use it to repeatly calculate the robot's location using odometry.
-```
-@Override
+Let's write the periodic function. Every subsystem can Override the periodic method and put some code in it. This method is automatically called by the CommandScheduler every 20ms. We will use it to repeatedly calculate the robot's location using odometry.
+
+    @Override
     public void periodic() {
 
         /** 
@@ -332,7 +332,6 @@ Let's write the periodic function. Every subsystem can Override the periodic met
         yOdometry.setDouble(newPose.getY());
         rotOdometry.setDouble(newPose.getRotation().getDegrees());
     }
-```
 
 <br />
 
