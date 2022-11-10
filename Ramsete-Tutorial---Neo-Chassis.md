@@ -1,8 +1,9 @@
 The purpose of this repository is to introduce students to Ramsete to autonamously control a differential drive chassis.
 
-# Git Steps
+# Git Steps 
 1. Create your own branch of this repository and put your name in the title of the branch
 2. Clone this repository to your local machine
+3. Go into your branch and code!
 
 # Before you begin
 I highly recommend you take the time to read the code and try to understand it. In VSCode, you can hover over the functions and it will show you the comments left by the programmer who wrote the function.<br />
