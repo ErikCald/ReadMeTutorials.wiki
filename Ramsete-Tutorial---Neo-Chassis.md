@@ -318,10 +318,9 @@ We are finally done with the constructor. It should look like this:<br />
 <br />
 Now we need to write all the public methods and the periodic() method.<br />
 <br />
-Let's write the periodic function. Every subsystem can Override the periodic method and put some code in it. This method is automatically called by the CommandScheduler every 20ms. We will use it to repeatly calculate the robot's location using odometry. <br />
-<br />
+Let's write the periodic function. Every subsystem can Override the periodic method and put some code in it. This method is automatically called by the CommandScheduler every 20ms. We will use it to repeatly calculate the robot's location using odometry.
 ```
-    @Override
+@Override
     public void periodic() {
 
         /** 
@@ -334,6 +333,7 @@ Let's write the periodic function. Every subsystem can Override the periodic met
         rotOdometry.setDouble(newPose.getRotation().getDegrees());
     }
 ```
+
 <br />
 
 Add the arcadeDrive function. This is not apart of Ramsete. It will allow us to make a ArcadeDriveCommand later to control the robot in teleop.
