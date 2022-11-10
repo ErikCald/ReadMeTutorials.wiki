@@ -312,6 +312,8 @@ This will allow us to output data to networktable and read it from the driversta
 
 We are finally done with the constructor. It should look like this:<br />
 <img width="1200" alt="image" src="https://user-images.githubusercontent.com/43829793/200627017-abaa05e9-6309-4955-908b-48621204c69e.png"> <br />
+<img width="1000" alt="image" src="https://user-images.githubusercontent.com/43829793/200968207-a4f87389-3101-492c-b5d5-99fb48c12c66.png">
+
 <br />
 <br />
 Now we need to write all the public methods and the periodic() method.<br />
