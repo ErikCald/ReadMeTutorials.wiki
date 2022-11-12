@@ -303,7 +303,7 @@ Odometry requires the inital heading of the robot which is why it calls getCurre
 <br />
 
 Still in the constructor, setup networktable entries for the odometry data.<br />
-This will allow us to output data to networktable and read it from the driverstation to troubleshoot.
+This will allow us to output data to networktables and read it from the driverstation. We will likely need this to troubleshoot faulty code.
 ```
         var table = NetworkTableInstance.getDefault().getTable("DrivetrainOdometry");
         xOdometry = table.getEntry("xOdometry");
