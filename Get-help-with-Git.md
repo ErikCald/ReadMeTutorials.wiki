@@ -13,4 +13,7 @@ Give the branch a name and click create! Most of the time, you will be the only 
 <br />
 Make sure to **put your name in the name of the branch**. <br />
 
+# Clone a repository to your local file system.
+
+
 # Change VSCode to your branch
