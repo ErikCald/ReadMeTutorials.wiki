@@ -553,8 +553,8 @@ Look through the final routine, routine3 and try to predict what it will do. <br
 The final thing, look at the very bottom of getAutonamousCommand. We grab an integer from Networktables to select the routine and have a series of if else statements to select which routine to run. <br />
 
 # Try your code!
-Run your code on the Neo chassis. There are precautions that should be taken. S
+Run your code on the Neo chassis. There are precautions that should be taken. See below:
  - Someone needs to have their finger over the enter button on the Driverstation at all times when running Auto. The enter button will disable the robot.
- - Think about what you expect the robot do to, make sure you have enough space and if the robot starts doing something different, disable immediately. Ramsete will accelerate to a speed, maintain it, then deceleration and land on a target location. If the robot doesn't accelerate properly, disable immediatly.
- - Following the instructions from the beginning, the motor controllers are current limiting the motor to 20 amps. This is an extremely low value for safety when first testing your code. After running a few successful ramsete routines, this should be moved up to the usually 80 amps.
+ - Think about what you expect the robot do to, make sure you have enough space and if the robot starts doing something different, disable immediately. Ramsete will accelerate to a speed, maintain it, then deceleration and land on a target location. If the robot doesn't accelerate or decelerate properly, disable immediately.
+ - Following the instructions from the beginning, the motor controllers are current limiting the motor to 20 amps. This is an extremely low value for safety when first testing your code. After running a few successful ramsete routines, this should be moved up to the usually 40 amps.
 
