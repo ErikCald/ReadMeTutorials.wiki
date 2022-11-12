@@ -92,8 +92,9 @@ Add the conversion ratios. The SparkMax uses the units of rotations and revoluti
 ```
 <br />
 
-Add the current limter, voltage compensation and idle mode. Currnet limiter will prevent the motor controller from drawing more than the given currnet. Voltage compesnation on the SparkMax's prevent the motor controller from the drawing more than the given voltage.<br />
+Add the current limter, voltage compensation and idle mode. Current limiter will prevent the motor controller from drawing more than the given current. Voltage compesnation on the SparkMax's prevent the motor controller from the drawing more than the given voltage.<br />
 Idle mode decides what should happen when the controller is told to do nothing. Brake mode will apply a brake and coast mode will just let the robot coast.<br />
+<br />
 **It is very important that brake mode is set for Ramsete. If the robot is travelling very fast and someone emergency disables the robot, it can coast for more than 10 meters if brake mode is not set.**
 ```
     public static double DRIVESUBSYSTEM_VOLTAGECOMP = 9;
