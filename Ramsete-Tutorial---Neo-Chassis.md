@@ -217,7 +217,7 @@ Still in the constructor, call restoreFactoryDefaults on all 4 SparkMax's. This 
 ```
 <br />
 
-Still in the constructor, make the followers follow the leaders. This means the follower motor controllers will copy the output voltage of the leader motor controllers.
+Still in the constructor, make the followers follow the leaders. We have 2 of motors that are geared together onto the same wheel (and 2 pairs of motors for each side of the drivetrain). The leader motor does all the math, and the follower motor just copies the output voltage of the leader motor to make them spin at the same speed.
 ```
         // Make the followers copy the leaders
         leftFollower.follow(leftLeader);
