@@ -37,7 +37,7 @@ Now that you have the repo cloned onto your file system. Now you need to open it
 The current branch that you are in is displayed at the bottom left corner of VSCode. Click on this label and select the branch you want to change to.
 <img width="1500" alt="image" src="https://user-images.githubusercontent.com/43829793/201456407-883d13bc-0f9a-4517-b82a-a6ddd36b7a22.png">
 
-Select the branch you want (select the one you've made previously or see here to create a new branch).
+Select the branch you want (select the one you've made previously or [see here to create a new branch](https://github.com/ErikCald/ReadMeTutorials/wiki/Get-help-with-Git#how-to-create-a-branch-on-githubcom)). Choose the one without origin or head.
 <img width="1500" alt="image" src="https://user-images.githubusercontent.com/43829793/201456424-0a8939dd-ed15-4666-986d-b75faf341e5a.png">
 
 
