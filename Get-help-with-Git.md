@@ -13,7 +13,31 @@ Give the branch a name and click create! Most of the time, you will be the only 
 <br />
 Make sure to **put your name in the name of the branch**. <br />
 
-# Clone a repository to your local file system.
+# Clone a repository to your local file system with GitHub Desktop.
+1. Go to the GitHub page of the repository you want to clone.
+2. Click the green "<> Code" button.
+3. Click open with GitHub Desktop
+<img width="1500" alt="image" src="https://user-images.githubusercontent.com/43829793/201454966-0db6fecf-13d8-40ed-8bd6-c2f82b908044.png"> <br />
+
+This will auto-populate the URL for the repo (repo is often shortform for repository btw) <br />
+<br />
+
+<br />
+You need to decide where you want the folder for this repository to go. I highly recommend you create a MergeRobotics folder somewhere on your computer (such as documents or somewhere else) and then create a folder for each year. When you clone the repository, it will create a single folder with all the files in it so you just need to choose your folder it should go in (the folder with the current year).  <br />
+<br />
+Be careful and put thought into where it should go because it's difficult to change this folder later. <br />
+<br />
+Click "Choose" and select the folder you want the repo to go into. (Ignore that the image has the 2017 code, it should be whatever repo you had from the previous steps) <br />
+<img width="1500" alt="image" src="https://user-images.githubusercontent.com/43829793/201455576-1f3b49de-4f5b-4e5b-9ef1-061171f976ea.png"> <br />
+<br />
+Now that you have the repo cloned onto your file system. Now you need to open it in VSCode to use it. Click "Open Folder" in VSCode and select the folder that was just cloned.  <br />
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/43829793/201456233-18ee6920-a0a2-4d9e-8c23-143a4961e353.png">  <br />
+
+# How to change VSCode to your branch
+The current branch that you are in is displayed at the bottom left corner of VSCode. Click on this label and select the branch you want to change to.
+<img width="1500" alt="image" src="https://user-images.githubusercontent.com/43829793/201456407-883d13bc-0f9a-4517-b82a-a6ddd36b7a22.png">
+
+Select the branch you want (select the one you've made previously or see here to create a new branch).
+<img width="1500" alt="image" src="https://user-images.githubusercontent.com/43829793/201456424-0a8939dd-ed15-4666-986d-b75faf341e5a.png">
 
 
-# Change VSCode to your branch
