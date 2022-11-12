@@ -235,7 +235,7 @@ Still in the constructor, set the inversions of the motor controllers. Often we 
 ```
 <br />
 
-Still in the constructor, set the IdleMode of the motor controllers. Again, it's very important that these are set to brake mode when running Ramsete. <br />
+Still in the constructor, set the IdleMode of the motor controllers. Again, it's very important that these are set to brake mode when running Ramsete (make sure Config.DRIVESUBSYTEM_IDLEMODE is set to brakemode in Config.java). <br />
 ```
         // Set brake or coast mode. When the motor is doing nothing, brake mode applies a brake
         leftLeader.setIdleMode(Config.DRIVESUBSYTEM_IDLEMODE);
