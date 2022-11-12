@@ -505,7 +505,7 @@ The PID will compensate for any errors in the voltage calculation from SysID.
 <br />
 
 <br />
-## Creating trajectories <br />
+## Creating trajectories
 With Config.java and DriveSubsystem.java prepared, read through the code that generates trajectories and scheduldes RamseteCommands. <br />
 <br />
 Go to RobotContainer.java, to the getAutonomousCommand() function. This function was put there by WPILib. When we return a command to this function, WPILib will schedule that command when we first enter autonomous mode from the driverstation.<br />
