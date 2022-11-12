@@ -12,3 +12,5 @@ Give the branch a name and click create! Most of the time, you will be the only 
 <img width="600" alt="image" src="https://user-images.githubusercontent.com/43829793/201454318-890e30a3-c6f6-471a-81dc-ef1ff17f8cf0.png"> <br />
 <br />
 Make sure to **put your name in the name of the branch**. <br />
+
+# Change VSCode to your branch
