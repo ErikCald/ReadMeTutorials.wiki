@@ -98,7 +98,7 @@ Idle mode decides what should happen when the controller is told to do nothing. 
 **It is very important that brake mode is set for Ramsete. If the robot is travelling very fast and someone emergency disables the robot, it can coast for more than 10 meters if brake mode is not set.**
 ```
     public static double DRIVESUBSYSTEM_VOLTAGECOMP = 9;
-    public static int DRIVESUBSYTEM_CURRENTLIMIT = 20; //80;  // We will increase the current limit to 80 after initial tests
+    public static int DRIVESUBSYTEM_CURRENTLIMIT = 20; //40;  // We will increase the current limit to 40 after initial tests
     public static IdleMode DRIVESUBSYTEM_IDLEMODE = IdleMode.kBrake;
 ```
 <br />
