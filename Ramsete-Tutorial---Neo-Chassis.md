@@ -73,7 +73,7 @@ Add the track width, wheel diameter and kinematics.
     // TrackWidth-> Distance between the left and right side of the drivetrain. Crucial in DifferentialDriveKinematics, see below.
     public static double trackWidth = 0.51762;
 
-    // Diameter of wheel & ticksPerRevolution used to convert meters into encoder ticks
+    // Diameter of the drivetrain wheels in meters
     public static double drivetrainWheelDiameter = 0.1524; // 6 inches = 0.1524 meters
     
     // Kinematics-> Converts a velocity & angular velocity to left velocity and right velocity. This value can affect how accurate
