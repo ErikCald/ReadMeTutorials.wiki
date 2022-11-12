@@ -32,7 +32,6 @@ It has a few key componements:
 # What you will be coding:
  - DriveSubsystem.java
  - Config.java
- - RobotContainer.java
  
 # Instructions
 ## Config.java
