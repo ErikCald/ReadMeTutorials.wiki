@@ -14,7 +14,7 @@ I highly recommend you take the time to read the code and try to understand it. 
 # Introduction to Ramsete
 Ramsete is a system to autonamously control the robot. 
 
-The way it works is by calculated what the robot should do (velocity of the motors) and where it should be (x,y coordinates on the field) at every point along the path. Then while RamseteCommand is scheduled, it compares where it should to where it is and adjusts what veloicty of the motors to compensate for any errors.
+The way it works is by calculated what the robot should do (velocity of the motors) and where it should be (x,y coordinates on the field) at every point along the path. Then while RamseteCommand is scheduled, it compares where it should to where it is and adjusts what velocity of the motors to compensate for any errors.
 
 It has a few key componements:
  - RamseteCommand
@@ -98,12 +98,12 @@ Idle mode decides what should happen when the controller is told to do nothing. 
 **It is very important that brake mode is set for Ramsete. If the robot is travelling very fast and someone emergency disables the robot, it can coast for more than 10 meters if brake mode is not set.**
 ```
     public static double DRIVESUBSYSTEM_VOLTAGECOMP = 9;
-    public static int DRIVESUBSYTEM_CURRENTLIMIT = 20; //40;  // We will increase the current limit to 40 after initial tests
+    public static int DRIVESUBSYTEM_CURRENTLIMIT = 20; //40;  // We will increase the current limit to 40 after you've proven your code works
     public static IdleMode DRIVESUBSYTEM_IDLEMODE = IdleMode.kBrake;
 ```
 <br />
 
-Add the System Identification data. SysID is a tool provided by WPILib to calculate the kS, kV and kA constants. These constants help to calculate the voltage needed to achieve a desired veloicty and acceleration.<br />
+Add the System Identification data. SysID is a tool provided by WPILib to calculate the kS, kV and kA constants. These constants help to calculate the voltage needed to achieve a desired velocity and acceleration.<br />
 The P gain we add or subtract the voltage to the motor to compensate for errors in the path.<br />
 We will explore how to get these values on another day.
 ```
@@ -133,7 +133,7 @@ Lastly, add the data for generating trajectories. For now, we will use an object
     // MaxAcceleration -> When it plans the trajectories, it will ramp up/ramp down by this amount.
     //                  It will not plan to accelerate faster than this value.
     public static double kMaxSpeedMetersPerSecond = 1.0;
-    public static double kMaxAccelerationMetersPerSecondSquared = 2.0;
+    public static double kMaxAccelerationMetersPerSecondSquared = 0.5; // 2.0; // We will change this to 2.0 after you've proved your code works
 
     // voltageConstraint -> It will use this voltage constraint to make sure that the desired voltage given to a specific motor is achievable.
     //                          It will not allow any planned trajectory to tell a motor to go more than 10 volts.
@@ -154,7 +154,7 @@ Config.java should now look like this: <br />
 ## DriveSubsystem.java
 Next, let's write the subsystem. This will hide all the hardware involved with the drivetrain and provide public methods to access them. It also handles odometry.<br />
 <br />
-We start by making this class into a single-ton class. Merge has had a standard of making all subsystems a single-ton class. A single-ton class ensures that only one instance of the class can be constructed and using a static getInstance() method to get that instance.
+We start by making this class into a single-ton class. Merge has had a standard of making all subsystems a single-ton class. A single-ton class ensures that only one instance of the class can be constructed and uses a static getInstance() method to get that instance.
 ```
     // Instance for the Singleton class
     private static DriveSubsystem currentInstance;
@@ -170,7 +170,7 @@ We start by making this class into a single-ton class. Merge has had a standard 
 ```
 <br />
 
-Then let's setup all the variables needed. Put these at the top of the class right below the getInstance function. These are technically instance variables.
+Then let's setup all the variables needed. Put these at the top of the class right below the getInstance function. (in Java terms, these are instance variables)
 ```
     // SparkMax's
     private CANSparkMax leftLeader, rightLeader, leftFollower, rightFollower;
