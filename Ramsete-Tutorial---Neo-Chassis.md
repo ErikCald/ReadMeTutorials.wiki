@@ -496,16 +496,17 @@ Lastly, add the setRamsete function. This is a very important function to contro
     }
 ```
 Let's go through the setReference function carefuly:
- - velocity
- - the units of the first value
- - use slot 1 for Ramsete
- - A voltage to add to the output of the PID calculation.<br /> 
-PID will compensate for any errors in the voltage calculation using the values from SysID.
+ - leftVel or rightVel is the desired velocity of the motors
+ - ControlType.kVelocity is telling the SparkMax to use the units of Velocity to calculate the PID loop.
+ - We use slot 1 for Ramsete, leaving slot 0 available for teleop code.
+ - leftVolts or rightVolts is the voltage to set the motors to. This value comes from the SysID measured values.<br /> 
+<br /> 
+The PID will compensate for any errors in the voltage calculation from SysID.
 <br />
 
 <br />
-## Creating trajectories
-With Config.java and DriveSubsystem.java prepared, now we need to construct a RamseteCommandMerge and then schedule it! <br />
+## Creating trajectories <br />
+With Config.java and DriveSubsystem.java prepared, read through the code that generates trajectories and scheduldes RamseteCommands. <br />
 <br />
 Go to RobotContainer.java, to the getAutonomousCommand() function. This function was put there by WPILib. When we return a command to this function, WPILib will schedule that command when we first enter autonomous mode from the driverstation.<br />
 <br />
