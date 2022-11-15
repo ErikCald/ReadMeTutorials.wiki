@@ -1,7 +1,7 @@
 The purpose of this repository is to introduce students to Ramsete to autonamously control a differential drive chassis.
 
 # Git Steps 
-Follow the instructions on the [Get help with Git page](https://github.com/ErikCald/ReadMeTutorials/wiki/Get-help-with-Git#how-to-create-a-branch-on-githubcom).
+Follow the instructions on the [Get help with Git](https://github.com/ErikCald/ReadMeTutorials/wiki/Get-help-with-Git#how-to-create-a-branch-on-githubcom) page.
 1. Create your own branch of this repository and put your name in the title of the branch
 2. Clone this repository to your local machine
 3. Go into your branch and code!
