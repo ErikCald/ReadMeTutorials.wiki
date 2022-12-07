@@ -31,6 +31,25 @@ Put this inside the configureButtonBindings method inside the RobotContainer. <b
 SpinMotorVariably should always run since it moves the motor whenever the joystick is moved beyond 10% of the stick's travel. Setting it as a default command means it will be automatically scheduled whenever nothing else is scheduled for the subsystem. <br />
 <img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206106119-3d3bd3a1-8fa9-4b9a-b474-9ed10a4aa973.png"> <br />
 
+# Controlling Pneumatic Pistons
+### Goal: Control a air piston from code
+### Tasks: 
+1. Create a Subsystem
+2. ~~Create a Command~~ Instead we will show you how to construct a command in one line in RobotContainer  
+3. Add a JoystickButton to RobotContainer.java to bind the commands to buttons
+
+## Sample subsystem for pneumatics
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206109471-40cbc530-bbcb-4059-b107-f9859bf973d1.png"> <br />
+
+## Constructing commands in one line and assigning them to buttons
+An InstantCommand takes a function as it's parameter. It will call this function when the InstantCommand is first scheduled and then immediately unscheduled itself (cancel itself).
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206110383-fb0bb220-a4bf-45d7-9da4-b0ff7d09a01e.png"> <br />
+
+## Alternative to InstantCommand, create a command file to move a piston.
+Often the solution above is better because this takes an entire file just to call the function once.
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206111030-b7d70e31-5aaf-4a81-bd19-9c92f783c278.png"> <br />
+
+
 # configureButtonBindings() inside RobotContainer
 All JoystickButtons and default commands should be setup in configureButtonBindings() function which is inside RobotContainer.java.<br />
 <img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206106510-8344d0c8-8f35-4ea1-86d7-ab0ac90d16ad.png"> <br />
