@@ -16,7 +16,7 @@ All the examples here will use generic names, make sure to pick good names that 
 <img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206102812-4069d06f-4bac-4787-a444-1a4fc3f5811f.png"> <br />
 
 ## Sample command to set either a CANSparkMax or WPI_TalonSRX at a constant speed
-<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206103168-1bdc2bd3-a228-4700-b843-637de1b65893.png"> <br />
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206108155-748299d1-c27c-483e-a8bb-d41f5d9c31eb.png"> <br />
 
 ## Sample command to set either a CANSparkMax or WPI_TalonSRX at a speed controlled by an Xbox Controller
 <img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206103785-b3ba61e9-67b0-4bca-9fba-ae4f83f890bd.png"> <br />
