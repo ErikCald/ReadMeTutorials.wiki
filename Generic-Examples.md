@@ -27,7 +27,7 @@ Put this inside the configureButtonBindings method inside the RobotContainer. <b
 <img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206105260-31f49ae8-834c-455d-928f-69da463113b2.png"> <br />
 
 ## Assign SpinMotorVariably as a default command 
-SpinMotorVariably always run because it checks if the joystick is pressed and moves the intake. Setting it as a default command means it will be automatically scheduled whenever nothing else is scheduled for the subsystem. <br />
+SpinMotorVariably should always run since it moves the motor whenever the joystick is moved beyond 10% of the stick's travel. Setting it as a default command means it will be automatically scheduled whenever nothing else is scheduled for the subsystem. <br />
 <img width="900" alt="image" src="https://user-images.githubusercontent.com/43829793/206106119-3d3bd3a1-8fa9-4b9a-b474-9ed10a4aa973.png"> <br />
 
 # configureButtonBindings() inside RobotContainer
